@@ -29,9 +29,6 @@ pub struct ThreadId {
     pthread: libc::pthread_t,
 }
 
-// libc::pthread_t is a pointer on musl (Alpine), making ThreadId !Send by default.
-// It is safe to send across threads because pthread_t is just an opaque identifier.
-unsafe impl Send for ThreadId {}
 
 impl From<libc::pthread_t> for ThreadId {
     fn from(value: libc::pthread_t) -> Self {
