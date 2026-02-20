@@ -47,3 +47,26 @@ jobs:
 
       - name: Run tests
         run: cargo test --locked -p ${{ matrix.package }}
+
+  test-alpine:
+    name: cargo test on Alpine (musl) (${{ matrix.package }})
+    runs-on: ubuntu-x64-small
+    container:
+      image: rust:alpine
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - pyroscope
+          - pyroscope_python_extension
+          - ffiruby
+    steps:
+      - name: Install build dependencies
+        run: apk add --no-cache musl-dev
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Run tests
+        run: cargo test --locked -p ${{ matrix.package }}
